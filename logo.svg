@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#7a1f2b"/>
+<circle cx="256" cy="232" r="150" fill="none" stroke="#e9c46a" stroke-width="10" opacity=".55"/>
+<g fill="#e9c46a">
+<path d="M226 92h60v110h110v60H286v110h-60V262H116v-60h110z"/>
+<circle cx="236" cy="78" r="14"/><circle cx="276" cy="78" r="14"/><circle cx="256" cy="64" r="14"/>
+<circle cx="236" cy="386" r="14"/><circle cx="276" cy="386" r="14"/><circle cx="256" cy="400" r="14"/>
+<circle cx="102" cy="212" r="14"/><circle cx="102" cy="252" r="14"/><circle cx="88" cy="232" r="14"/>
+<circle cx="410" cy="212" r="14"/><circle cx="410" cy="252" r="14"/><circle cx="424" cy="232" r="14"/>
+</g>
+<text x="256" y="470" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="58" letter-spacing="6" fill="#f6ead0">ELEYSON</text>
+</svg>
