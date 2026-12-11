@@ -168,6 +168,8 @@ header .h-home{font-size:30px!important;line-height:1.05;margin-top:6px}
 .sl-t{flex:1;text-align:center;font-family:Inter,system-ui,sans-serif;font-size:clamp(13px,2.2vw,22px);color:#eee}
 .sl-n{font-family:Inter,sans-serif;font-size:12px;color:#999;min-width:44px;text-align:right}
 .sl-x{width:40px;height:40px;border-radius:20px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#ddd;font-size:18px}
+.sl-num{position:absolute;left:22px;top:calc(env(safe-area-inset-top) + 62px);min-width:38px;height:38px;padding:0 8px;border-radius:19px;border:1.5px solid rgba(255,210,31,.55);color:#FFD21F;font:600 17px/35px Inter,sans-serif;text-align:center;z-index:2}
+@media (orientation:portrait){.sl-num{top:calc(env(safe-area-inset-top) + 58px);left:14px;min-width:32px;height:32px;font-size:15px;line-height:29px}}
 .sl-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:3vh;padding:2vh 72px 3vh;overflow:hidden}
 .sl-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:start}
 .sl-fr,.sl-ar,.sl-ph{overflow:hidden;text-wrap:balance;overflow-wrap:anywhere}
@@ -489,8 +491,10 @@ function coMix(text,f){return String(text).split('\n').map(line=>{if(line.includ
 const LN=a=>a.length>1?a.map(h=>`<span class="ln">${h}</span>`).join(''):a.join('');
 function slideHTML(f){const D=slideData(f),n=D.length,i=Math.max(0,Math.min(S.slide,n-1)),s=D[i],sg=s.sg,fr=sg==='fr'?'':s.fr.join('\n'),ar=sg==='art'?'':s.ar.join('\n');
  const ttl=f.t.replace(/\s*\(.*\)\s*$/,'');
+ const num=s.who?0:D.slice(0,i+1).filter(x=>!x.who).length;
  return `<div class="slides" ontouchstart="sw0(event)" ontouchend="sw1(event)">
   <div class="sl-top"><button class="sl-x" aria-label="Fermer le diaporama" onclick="slideClose()">✕</button><div class="sl-t">${esc(ttl)}</div><div class="sl-n">${i+1} / ${n}</div></div>
+  ${num?`<div class="sl-num" aria-label="Couplet ${num}">${num}</div>`:''}
   <div class="sl-body">${fr||ar?`<div class="sl-two" ${fr&&ar?'':'style="grid-template-columns:minmax(0,1fr)"'}>${fr?`<div class="sl-fr">${LN(f.frco?coMix(fr,f).split('<br>'):fr.split('\n').map(esc))}</div>`:''}${ar?`<div class="sl-ar" lang="ar" dir="rtl">${LN(ar.split('\n').map(esc))}</div>`:''}</div>`:''}
    ${(()=>{const c=slideCo(f,s);return c?`<div class="sl-co co ${f.cofont||'shenouda'}">${LN(c.split('@').map(x=>esc(x.trim())).filter(Boolean))}</div>`:''})()}
    ${sg!=='ar'||s.who?`<div class="sl-lab">${s.who?esc(s.who)+' · ':''}${sg==='ar'?'':'Chanté en '+{fr:'français',co:'copte',art:'arabe'}[sg]}</div>`:''}<div class="sl-ph ${sg==='co'?'co '+(f.cofont||''):sg==='art'?'sl-pa':''}" ${sg==='art'?'lang="ar" dir="rtl"':''}>${LN(s.ph.map(l=>phL(l,f)))}</div></div>
